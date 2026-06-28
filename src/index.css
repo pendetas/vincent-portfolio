@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", "Georgia", "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-accent: #c5a059;
+  --color-card-bg: #111111;
+  --color-dark-bg: #0a0a0a;
+}
+
+/* Custom styles for high-fidelity animations and scrollbars */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222222;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #c5a059;
+}
+
+/* Base body style for sophisticated dark theme */
+body {
+  background-color: #0a0a0a;
+  color: #e5e5e5;
+  overflow-x: hidden;
+}
+
+@keyframes skill-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.skill-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: skill-marquee 28s linear infinite;
+  will-change: transform;
+}
+
+.skill-marquee-track-reverse {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+
+.skill-marquee:hover .skill-marquee-track {
+  animation-play-state: paused;
+}
+
+.hero-card-trace {
+  background:
+    linear-gradient(90deg, rgba(197, 160, 89, 0.85), rgba(197, 160, 89, 0)) top left / 56% 1px no-repeat,
+    linear-gradient(180deg, rgba(197, 160, 89, 0.72), rgba(197, 160, 89, 0)) top left / 1px 72% no-repeat,
+    linear-gradient(270deg, rgba(197, 160, 89, 0.58), rgba(197, 160, 89, 0)) bottom right / 42% 1px no-repeat,
+    linear-gradient(0deg, rgba(197, 160, 89, 0.44), rgba(197, 160, 89, 0)) bottom right / 1px 48% no-repeat;
+  opacity: 0.52;
+  transform: scaleX(0.82) scaleY(0.86);
+  transform-origin: top left;
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1), transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group\/hero-card:hover .hero-card-trace {
+  opacity: 1;
+  transform: scaleX(1) scaleY(1);
+}
+
+.hero-card-sweep {
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.11) 42%, rgba(197, 160, 89, 0.18) 50%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 140% 0;
+  animation: hero-card-sweep 1200ms 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes hero-card-sweep {
+  from {
+    background-position: 140% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-marquee {
+    overflow-x: auto;
+  }
+
+  .skill-marquee-track {
+    animation: none;
+  }
+
+  .hero-card-sweep {
+    animation: none;
+  }
+
+  .hero-card-trace {
+    transform: none;
+  }
+}
